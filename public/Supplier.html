@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Supplier Form</title>
+    <link rel="stylesheet" href="/supplier.css" />
+  </head>
+  <body>
+    <main class="supplier-page">
+      <header class="supplier-header">
+        <a href="/" class="back-link">Back to Main Forms</a>
+        <p class="eyebrow">Supplier Management</p>
+        <h1>Supplier Form</h1>
+        <p class="intro">Save supplier information for use in purchase orders.</p>
+      </header>
+
+      <form id="supplier-form" class="supplier-form">
+        <label for="supplier">Supplier</label>
+        <input id="supplier" name="supplier" type="text" maxlength="180" required />
+
+        <label for="address">Address</label>
+        <textarea id="address" name="address" rows="3" maxlength="255" required></textarea>
+
+        <label for="tin">TIN</label>
+        <input id="tin" name="tin" type="text" maxlength="80" required />
+
+        <div class="form-actions">
+          <a href="/main-form.html" class="secondary-button">Cancel</a>
+          <a href="/Suppliers.html" class="secondary-button">View Suppliers</a>
+          <button type="submit" class="primary-button" id="save-button">Save Supplier</button>
+        </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+    <script src="/supplier.js"></script>
+  </body>
+</html>

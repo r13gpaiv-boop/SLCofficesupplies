@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#3aa54b" />
+    <title>Form Login</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="login-card" aria-labelledby="login-title">
+        <div class="corner-shape corner-shape--top-left"></div>
+        <div class="corner-shape corner-shape--top-right"></div>
+        <div class="corner-shape corner-shape--bottom-left"></div>
+        <div class="corner-shape corner-shape--bottom-right"></div>
+        <div class="form-content">
+          <div class="avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="presentation"><circle cx="12" cy="8" r="3.2"></circle><path d="M5.5 19.3c.7-3.2 3.1-5 6.5-5s5.8 1.8 6.5 5"></path></svg>
+          </div>
+          <h1 id="login-title">Form Login</h1>
+          <form id="login-form">
+            <label for="username">Email / Username</label>
+            <div class="field-wrap"><span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="presentation"><circle cx="12" cy="8" r="3"></circle><path d="M5.5 19c.7-3.1 2.9-4.7 6.5-4.7s5.8 1.6 6.5 4.7"></path></svg></span><input id="username" name="username" type="text" autocomplete="username" required /></div>
+            <label for="password">Password</label>
+            <div class="field-wrap"><span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24" role="presentation"><rect x="6.5" y="10" width="11" height="9" rx="1"></rect><path d="M9 10V7.5a3 3 0 0 1 6 0V10"></path></svg></span><input id="password" name="password" type="password" autocomplete="current-password" required /><button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false"><svg class="eye-icon" viewBox="0 0 24 24" role="presentation"><path d="M2.5 12s3.5-5 9.5-5 9.5 5 9.5 5-3.5 5-9.5 5-9.5-5-9.5-5Z"></path><circle cx="12" cy="12" r="2.3"></circle></svg></button></div>
+            <div class="form-options"><label class="remember-option"><input type="checkbox" name="remember" /><span>Remember me</span></label><button class="forgot-link" type="button">Forgot Password?</button></div>
+            <button class="login-button" type="submit">Log In</button>
+            <p class="form-message" id="form-message" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+    <script src="/login.js"></script>
+  </body>
+</html>

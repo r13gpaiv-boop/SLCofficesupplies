@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Supplies Ledger Cards</title>
+    <link rel="stylesheet" href="/supplies-ledger-card.css" />
+  </head>
+  <body class="ledger-list-body">
+    <main class="ledger-list-page">
+      <header class="ledger-list-header">
+        <a href="/Supplies%20Ledger%20Card%20Report.html" class="ledger-list-back">Back to Supplies Ledger Card</a>
+        <p class="ledger-list-eyebrow">Inventory Management</p>
+        <h1>Supplies Ledger Cards</h1>
+        <p class="ledger-list-intro">View receipt records from purchase orders.</p>
+      </header>
+
+      <section class="ledger-list" aria-labelledby="ledger-list-title">
+        <h2 id="ledger-list-title" class="visually-hidden">Supplies ledger card list</h2>
+        <p class="ledger-list-status" id="ledger-list-status" role="status" aria-live="polite">Loading ledger cards...</p>
+        <div class="ledger-list-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Item Name</th>
+                <th scope="col">Item Code</th>
+                <th scope="col">Description</th>
+                <th scope="col">Unit of Measurement</th>
+                <th scope="col">PO Reference</th>
+                <th scope="col">Date</th>
+                <th scope="col">Receipt Qty.</th>
+                <th scope="col">Unit Cost</th>
+                <th scope="col">Total Cost</th>
+                <th scope="col">Balance Qty.</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-list"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="/supplies-ledger-cards.js"></script>
+  </body>
+</html>

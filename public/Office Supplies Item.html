@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Office Supplies Item Form</title>
+    <link rel="stylesheet" href="/office-supplies-item.css" />
+  </head>
+  <body>
+    <main class="item-page">
+      <header class="item-header">
+        <a href="/main-form.html" class="back-link">Back to Main Forms</a>
+        <p class="eyebrow">Inventory Management</p>
+        <h1>Office Supplies Item Form</h1>
+        <p class="intro">Create an office supplies item record for use in purchase orders.</p>
+      </header>
+
+      <form id="item-form" class="item-form">
+        <label for="item-number">Item Code:</label>
+        <input id="item-number" name="itemNumber" type="text" maxlength="30" required />
+
+        <label for="item-name">Item Name</label>
+        <input id="item-name" name="itemName" type="text" maxlength="180" list="item-name-options" required />
+        <datalist id="item-name-options"></datalist>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="3" maxlength="500" required></textarea>
+
+        <div class="form-row">
+          <div>
+            <label for="unit">Unit</label>
+            <input id="unit" name="unit" type="text" maxlength="60" placeholder="pcs" required />
+          </div>
+          </div>
+
+        <input id="unit-cost" name="unitCost" type="hidden" value="0" />
+        <input id="quantity" name="quantity" type="hidden" value="0" />
+        <input id="amount" name="amount" type="hidden" value="0" />
+
+        
+        <div class="form-actions">
+          <a href="/main-form.html" class="secondary-button">Cancel</a>
+          <a href="/Office%20Supplies%20Items.html" class="secondary-button">View Items</a>
+          <button type="submit" class="primary-button" id="save-button">Save Item</button>
+        </div>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+    <script src="/office-supplies-item.js"></script>
+  </body>
+</html>

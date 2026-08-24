@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Purchase Order Report</title>
+    <link rel="stylesheet" href="/purchase-order-report.css" />
+  </head>
+  <body>
+    <div class="toolbar no-print">
+      <a href="/main-form.html" >Back to Main</a>
+      <a href="/Purchase%20Orders.html">View Purchase Orders</a>
+      <button type="button" id="save-supplier">Save Supplier</button>
+      <button type="button" id="save-purchase-order">Save Purchase Order</button>
+      <button type="button" id="print-report">Print Report</button>
+      <span id="supplier-status" role="status"></span>
+    </div>
+
+    <main class="report-page">
+      <header class="agency-header">
+        <div class="agency-mark seal-mark">NIA</div>
+        <div class="agency-mark irrigation-mark">IR</div>
+        <div class="agency-title">
+          <p>Republic of the Philippines</p>
+          <p>OFFICE OF THE PRESIDENT</p>
+          <strong>NATIONAL IRRIGATION ADMINISTRATION</strong>
+          <p>CARAGA REGION</p>
+        </div>
+        <div class="bagong-mark">BAGONG<br />PILIPINAS</div>
+      </header>
+
+      <h1>PURCHASE ORDER</h1>
+
+      <form id="purchase-order-form">
+        <section class="details-grid">
+          <div class="detail-column">
+            <label>Supplier
+              <select id="supplier-select" name="supplier" required>
+                <option value="">Select supplier</option>
+              </select>
+            </label>
+            <label>Address <input id="supplier-address" name="address" type="text" required readonly /></label>
+            <label>T.I.N. <input id="supplier-tin" name="tin" type="text" required readonly /></label>
+            <label>Mode of Procurement: <span>SVP (R.A 12009)</span></label>
+            <label>Gentlemen: <input name="gentlemen" type="text" readonly /></label>
+          </div>
+          <div class="detail-column order-details">
+            <label>P.O. No. <input name="po-number" type="text" /></label>
+            <label>Date <input name="po-date" type="date" /></label>
+            <label>P.R. No. <input name="pr-number" type="text" /></label>
+            <label>Date <input name="pr-date" type="date" /></label>
+          </div>
+        </section>
+
+        <p class="instruction">Please furnish this office the following articles subject to the terms and conditions contained herein.</p>
+
+        <section class="delivery-grid">
+          <div>
+            <label>Place of Delivery <input name="delivery-place" type="text" value="NIA Regional Office 13" /></label>
+            <label>Date of Delivery
+              <input id="delivery-date" name="delivery-date" type="text" list="delivery-date-options" placeholder="Select or type a date" />
+              <datalist id="delivery-date-options"></datalist>
+            </label>
+          </div>
+          <div>
+            <label>Delivery Term <input name="delivery-term" type="text" /></label>
+            <label>Payment Term <input name="payment-term" type="text" /></label>
+          </div>
+        </section>
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th>Item No.</th>
+              <th>Quantity</th>
+              <th>Unit</th>
+              <th>Description</th>
+              <th>Unit Cost</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody id="items-body">
+            <tr>
+              <td>
+                <input class="item-sequence" name="item-no[]" type="text" value="1" readonly />
+                <input name="item-number[]" type="hidden" />
+              </td>
+              <td><input class="quantity" name="quantity[]" type="number" min="0" /></td>
+              <td>
+                <select class="unit-select" name="unit[]" required>
+                  <option value="">Select unit</option>
+                </select>
+              </td>
+              <td>
+                <select class="item-description" name="description[]" required>
+                  <option value="">Select item</option>
+                </select>
+              </td>
+              <td><input class="unit-cost" name="unit-cost[]" type="number" min="0" step="0.01" /></td>
+              <td><input class="amount" name="amount[]" type="number" min="0" step="0.01" readonly /></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4" class="purpose-cell"><strong>PURPOSE:</strong><textarea name="purpose"></textarea></td>
+              <td class="total-label"><strong>TOTAL</strong></td>
+              <td><input id="total-amount" name="total-amount" type="number" step="0.01" readonly /></td>
+            </tr>
+          </tfoot>
+        </table>
+        <button class="add-item no-print" type="button" id="add-item">+ Add Item</button>
+
+        <section class="terms-section">
+          <p>In case of failure to make the full delivery within the time specified above, a penalty of one-tenth (1/10) of one percent for every day of delay shall be imposed.</p>
+          <div class="signature-grid">
+            <div class="signature-block">
+              <span>Conforme:</span>
+              <input name="conforme-signature" type="text" />
+              <small>(Signature over printed name)</small>
+              <input name="conforme-date" type="date" />
+              <small>(Date)</small>
+            </div>
+            <div class="signature-block manager-signature">
+              <span>Very truly yours,</span>
+              <strong>RUBY C. TUAN, JR.</strong>
+              <small>Regional Manager A</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="funds-grid">
+          <div>
+            <label>Funds Available: <input name="funds-available" type="text" /></label>
+            <div class="accountant-signature">
+              <strong>GODOFREDO P. ABUZO, IV</strong>
+              <small>Chief Corporate Accountant B</small>
+            </div>
+          </div>
+          <div>
+            <label>Amount: <input name="fund-amount" type="text" /></label>
+            <label>ALOBS No.: <input name="alobs-number" type="text" /></label>
+          </div>
+        </section>
+      </form>
+
+      <footer class="report-footer">
+        <span>NIA13-AFD-ADM-PRO-EXT-Form12 Rev.0</span>
+        <span>NIA Compound, Brgy. Bancasi, Butuan City, 8600 Philippines<br />Telephone: (085) 815 26 02 | Email: r13@nia.gov.ph</span>
+        <span class="footer-badges">QR &nbsp; QMS</span>
+      </footer>
+    </main>
+    <script src="/purchase-order-report.js"></script>
+  </body>
+</html>

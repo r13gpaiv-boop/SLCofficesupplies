@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Suppliers</title>
+    <link rel="stylesheet" href="/supplier.css" />
+  </head>
+  <body>
+    <main class="supplier-page supplier-list-page">
+      <header class="supplier-header">
+        <a href="/Supplier.html" class="back-link">Back to Supplier Form</a>
+        <p class="eyebrow">Supplier Management</p>
+        <h1>Suppliers</h1>
+        <p class="intro">View saved supplier information.</p>
+      </header>
+
+      <section class="supplier-list" aria-labelledby="supplier-list-title">
+        <h2 id="supplier-list-title" class="visually-hidden">Supplier list</h2>
+        <p class="list-status" id="list-status" role="status" aria-live="polite">Loading suppliers...</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Suppliers</th>
+                <th scope="col">Address</th>
+                <th scope="col">TIN</th>
+              </tr>
+            </thead>
+            <tbody id="supplier-list"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="/suppliers.js"></script>
+  </body>
+</html>

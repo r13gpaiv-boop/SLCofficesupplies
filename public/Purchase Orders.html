@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Purchase Orders</title>
+    <link rel="stylesheet" href="/purchase-order-report.css" />
+  </head>
+  <body class="purchase-order-list-body">
+    <main class="purchase-order-list-page">
+      <header class="purchase-order-list-header">
+        <a href="/Purchase%20Order%20Report.html" class="list-back-link">Back to Purchase Order Form</a>
+        <p class="list-eyebrow">Document Management</p>
+        <h1>Purchase Orders</h1>
+        <p class="list-intro">View saved purchase orders.</p>
+        <div class="purchase-order-actions">
+          <a class="list-action-button save-action" href="/Purchase%20Order%20Report.html">Save</a>
+          <a class="list-action-button close-action" href="/main-form.html">Close</a>
+        </div>
+      </header>
+
+      <section class="purchase-order-list" aria-labelledby="purchase-order-list-title">
+        <h2 id="purchase-order-list-title" class="visually-hidden">Purchase order list</h2>
+        <p class="list-status" id="list-status" role="status" aria-live="polite">Loading purchase orders...</p>
+        <div class="list-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">P.O. No.</th>
+                <th scope="col">Date</th>
+                <th scope="col">Supplier</th>
+                <th scope="col">Address</th>
+                <th scope="col">TIN</th>
+                <th scope="col">Items</th>
+                <th scope="col">Item Name</th>
+                <th scope="col">Description</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Unit Cost</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Purpose</th>
+                <th scope="col">Total Amount</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="purchase-order-list"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script src="/purchase-orders.js"></script>
+  </body>
+</html>

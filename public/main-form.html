@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Main Forms</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="main-menu" aria-labelledby="menu-title">
+        <div class="menu-header">
+          <div class="menu-avatar" aria-hidden="true">NIA</div>
+          <div><p class="menu-kicker">Document Management</p><h1 id="menu-title">Main Forms</h1><p class="welcome-message" id="welcome-message"></p></div>
+          <button class="logout-button" id="logout-button" type="button">Log Out</button>
+        </div>
+        <div class="form-menu" role="navigation" aria-label="Main forms">
+          <a class="form-menu-button" href="/Purchase%20Order%20Report.html"><span class="menu-icon">PO</span><span>Purchase Order</span><small>Prepare and print purchase orders</small></a>
+          <button class="form-menu-button" type="button" data-form-name="Stock Cards"><span class="menu-icon">SC</span><span>Stock Cards</span><small>Track stock movement and balances</small></button>
+          <a class="form-menu-button" href="/Supplies%20Ledger%20Card%20Report.html"><span class="menu-icon">SL</span><span>Subsidiary Ledger Card</span><small>Manage subsidiary ledger records</small></a>
+          <button class="form-menu-button" type="button" data-form-name="Inventory Custodian Slip"><span class="menu-icon">ICS</span><span>Inventory Custodian Slip</span><small>Record accountable property issues</small></button>
+          <a class="form-menu-button" href="/Office%20Supplies%20Item.html"><span class="menu-icon">OSI</span><span>Office Supplies Items</span><small>Record office supply items and costs</small></a>
+          <a class="form-menu-button" href="/Supplier.html"><span class="menu-icon">SUP</span><span>Suppliers</span><small>Manage supplier records and details</small></a>
+        </div>
+        <p class="menu-status" id="menu-status" role="status"></p>
+      </section>
+    </main>
+    <script src="/main-form.js"></script>
+  </body>
+</html>
