@@ -1,5 +1,12 @@
+<<<<<<< HEAD
 node_modules/
 .mysql-data/
 .env
 *.log
+=======
+node_modules/
+.mysql-data/
+.env
+*.log
+>>>>>>> origin/main
 .DS_Store
