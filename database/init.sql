@@ -1,7 +1,11 @@
 CREATE DATABASE IF NOT EXISTS web_app;
 
-CREATE USER IF NOT EXISTS 'app_user'@'%' IDENTIFIED BY 'app_password';
+CREATE USER IF NOT EXISTS 'app_user'@'%' IDENTIFIED BY '1234567890';
+CREATE USER IF NOT EXISTS 'app_user'@'localhost' IDENTIFIED BY '1234567890';
+ALTER USER 'app_user'@'%' IDENTIFIED BY '1234567890';
+ALTER USER 'app_user'@'localhost' IDENTIFIED BY '1234567890';
 GRANT ALL PRIVILEGES ON web_app.* TO 'app_user'@'%';
+GRANT ALL PRIVILEGES ON web_app.* TO 'app_user'@'localhost';
 FLUSH PRIVILEGES;
 
 USE web_app;
