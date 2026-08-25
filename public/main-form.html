@@ -14,8 +14,14 @@
           <div><p class="menu-kicker">Document Management</p><h1 id="menu-title">Main Forms</h1><p class="welcome-message" id="welcome-message"></p></div>
           <button class="logout-button" id="logout-button" type="button">Log Out</button>
         </div>
-        <div class="form-menu" role="navigation" aria-label="Main forms">
-          <a class="form-menu-button" href="/Purchase%20Order%20Report.html"><span class="menu-icon">PO</span><span>Purchase Order</span><small>Prepare and print purchase orders</small></a>
+                <div class="form-menu" role="navigation" aria-label="Main forms">
+          <div class="po-container">
+            <a class="form-menu-button" href="/Purchase%20Order%20Report.html"><span class="menu-icon">PO</span><span>Purchase Order</span><small>Prepare and print purchase orders</small></a>
+            <div class="po-popup">
+              <a href="/Purchase%20Order%20Report.html">Create New PO</a>
+              <a href="/Purchase%20Orders.html">View PO List</a>
+            </div>
+          </div>
           <button class="form-menu-button" type="button" data-form-name="Stock Cards"><span class="menu-icon">SC</span><span>Stock Cards</span><small>Track stock movement and balances</small></button>
           <a class="form-menu-button" href="/Supplies%20Ledger%20Card%20Report.html"><span class="menu-icon">SL</span><span>Subsidiary Ledger Card</span><small>Manage subsidiary ledger records</small></a>
           <button class="form-menu-button" type="button" data-form-name="Inventory Custodian Slip"><span class="menu-icon">ICS</span><span>Inventory Custodian Slip</span><small>Record accountable property issues</small></button>

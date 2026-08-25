@@ -6,7 +6,7 @@ const router = Router();
 router.get('/', async (_request, response, next) => {
   try {
     const [rows] = await pool.execute(
-      'SELECT id, item_number AS itemNumber, item_name AS itemName, description, unit, unit_cost AS unitCost, quantity, amount FROM office_supply_items ORDER BY item_name ASC'
+      'SELECT id, item_number AS itemNumber, item_name AS itemName, description, unit FROM office_supply_items ORDER BY item_name ASC'
     );
     return response.json({ items: rows });
   } catch (error) {
@@ -22,18 +22,16 @@ router.put('/:id', async (request, response, next) => {
     const itemName = String(body.itemName || '').trim();
     const description = String(body.description || '').trim();
     const unit = String(body.unit || '').trim();
-    const unitCost = Number(body.unitCost || 0);
-    const quantity = Number(body.quantity || 0);
 
-    if (!Number.isInteger(id) || id < 1 || !itemNumber || !itemName || !description || !unit || !Number.isFinite(unitCost) || unitCost < 0 || !Number.isFinite(quantity) || quantity < 0) {
+    if (!Number.isInteger(id) || id < 1 || !itemNumber || !itemName || !description || !unit) {
       return response.status(400).json({ error: 'Item Code, Item Name, Description, and Unit are required.' });
     }
 
     const [result] = await pool.execute(
       `UPDATE office_supply_items
-       SET item_number = ?, item_name = ?, description = ?, unit = ?, unit_cost = ?, quantity = ?, amount = ?, updated_at = CURRENT_TIMESTAMP
+       SET item_number = ?, item_name = ?, description = ?, unit = ?, updated_at = CURRENT_TIMESTAMP
        WHERE id = ?`,
-      [itemNumber, itemName, description, unit, unitCost, quantity, unitCost * quantity, id]
+      [itemNumber, itemName, description, unit, id]
     );
     if (!result.affectedRows) return response.status(404).json({ error: 'Office supplies item not found.' });
     return response.json({ message: 'Office supplies item updated.' });
@@ -52,21 +50,18 @@ router.post('/', async (request, response, next) => {
     const itemName = String(body.itemName || '').trim();
     const description = String(body.description || '').trim();
     const unit = String(body.unit || '').trim();
-    const unitCost = Number(body.unitCost);
-    const quantity = Number(body.quantity);
 
-    if (!itemNumber || !itemName || !description || !unit || !Number.isFinite(unitCost) || unitCost < 0 || !Number.isFinite(quantity) || quantity < 0) {
-      return response.status(400).json({ error: 'Item No., Item Name, Description, Unit, Unit Cost, and Quantity are required.' });
+    if (!itemNumber || !itemName || !description || !unit) {
+      return response.status(400).json({ error: 'Item No., Item Name, Description, and Unit are required.' });
     }
 
-    const amount = unitCost * quantity;
     const [result] = await pool.execute(
-      `INSERT INTO office_supply_items (item_number, item_name, description, unit, unit_cost, quantity, amount)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [itemNumber, itemName, description, unit, unitCost, quantity, amount]
+      `INSERT INTO office_supply_items (item_number, item_name, description, unit)
+       VALUES (?, ?, ?, ?)`,
+      [itemNumber, itemName, description, unit]
     );
 
-    return response.status(201).json({ message: 'Office supplies item saved.', item: { id: result.insertId, itemNumber, itemName, amount } });
+    return response.status(201).json({ message: 'Office supplies item saved.', item: { id: result.insertId, itemNumber, itemName } });
   } catch (error) {
     if (error.code === 'ER_DUP_ENTRY') {
       return response.status(409).json({ error: 'That Item Code already exists. Use a new Item Code or edit the existing record.' });

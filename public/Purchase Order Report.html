@@ -68,14 +68,15 @@
           </div>
         </section>
         <table class="items-table">
-          <thead>
+                    <thead>
             <tr>
-              <th>Item No.</th>
-              <th>Quantity</th>
-              <th>Unit</th>
-              <th>Description</th>
-              <th>Unit Cost</th>
-              <th>Amount</th>
+              <th style="width: 5%">Item No.</th>
+              <th style="width: 8%">Quantity</th>
+              <th style="width: 8%">Unit</th>
+              <th style="width: 53%">Description</th>
+              <th style="width: 10%">Unit Cost</th>
+              <th style="width: 10%">Amount</th>
+              <th class="no-print" style="width: 6%">Actions</th>
             </tr>
           </thead>
           <tbody id="items-body">
@@ -97,11 +98,14 @@
               </td>
               <td><input class="unit-cost" name="unit-cost[]" type="number" min="0" step="0.01" /></td>
               <td><input class="amount" name="amount[]" type="number" min="0" step="0.01" readonly /></td>
+              <td class="no-print action-cell">
+                <button type="button" class="delete-row-btn" title="Remove Item">&times;</button>
+              </td>
             </tr>
           </tbody>
           <tfoot>
             <tr>
-              <td colspan="4" class="purpose-cell"><strong>PURPOSE:</strong><textarea name="purpose"></textarea></td>
+              <td colspan="5" class="purpose-cell"><strong>PURPOSE:</strong><textarea name="purpose"></textarea></td>
               <td class="total-label"><strong>TOTAL</strong></td>
               <td><input id="total-amount" name="total-amount" type="number" step="0.01" readonly /></td>
             </tr>

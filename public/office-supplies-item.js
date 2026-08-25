@@ -1,7 +1,7 @@
 const itemForm = document.querySelector('#item-form');
-const unitCostInput = document.querySelector('#unit-cost');
-const quantityInput = document.querySelector('#quantity');
-const amountInput = document.querySelector('#amount');
+//const unitCostInput = document.querySelector('#unit-cost');
+//const quantityInput = document.querySelector('#quantity');
+//const amountInput = document.querySelector('#amount');
 const saveButton = document.querySelector('#save-button');
 const formStatus = document.querySelector('#form-status');
 const itemNumberInput = document.querySelector('#item-number');
@@ -45,9 +45,9 @@ async function loadItems() {
     itemNumberInput.value = item.itemNumber;
     itemNameInput.value = item.itemName;
     descriptionInput.value = item.description;
-    unitInput.value = item.unit;
-    unitCostInput.value = item.unitCost ?? 0;
-    quantityInput.value = item.quantity ?? 0;
+   // unitInput.value = item.unit;
+   // unitCostInput.value = item.unitCost ?? 0;
+  //  quantityInput.value = item.quantity ?? 0;
     updateAmount();
     saveButton.textContent = 'Update Item';
   }

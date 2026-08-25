@@ -1,0 +1,9 @@
+--upload update to online git-hub repo
+git add .
+git commit -m "sample update on login"
+git push origin main
+
+
+--download update from git-hub repo
+git pull origin main
+git fetch origin

@@ -48,10 +48,24 @@ async function startServer() {
     `SELECT COUNT(*) AS count
      FROM information_schema.columns
      WHERE table_schema = DATABASE()
+       AND table_name = 'office_supply_items'
+       AND column_name = 'unit_cost'`
+  );
+  if (!columns[0].count) {
+    await pool.execute(
+      `ALTER TABLE office_supply_items
+       ADD COLUMN unit_cost DECIMAL(14, 2) NOT NULL DEFAULT 0 AFTER unit`
+    );
+  }
+
+  const [poColumns] = await pool.execute(
+    `SELECT COUNT(*) AS count
+     FROM information_schema.columns
+     WHERE table_schema = DATABASE()
        AND table_name = 'purchase_order_items'
        AND column_name = 'item_name'`
   );
-  if (!columns[0].count) {
+  if (!poColumns[0].count) {
     await pool.execute(
       `ALTER TABLE purchase_order_items
        ADD COLUMN item_name VARCHAR(180) NOT NULL DEFAULT '' AFTER item_number`

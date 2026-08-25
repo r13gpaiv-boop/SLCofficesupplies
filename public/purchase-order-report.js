@@ -158,6 +158,15 @@ Promise.all([loadSuppliers(), loadOfficeSupplyItems()]).then(loadPurchaseOrderFo
   supplierStatus.className = 'status-error';
 });
 
+function updateRowHeights() {
+  const rows = itemsBody.querySelectorAll('tr');
+  const targetTableHeight = 550; // Total height for table rows area
+  const newHeight = Math.max(35, targetTableHeight / Math.max(rows.length, 1));
+  rows.forEach(row => {
+    row.style.height = `${newHeight}px`;
+  });
+}
+
 function updateTotals() {
   let total = 0;
   itemsBody.querySelectorAll('tr').forEach((row) => {
@@ -172,6 +181,28 @@ function updateTotals() {
 }
 
 itemsBody.addEventListener('input', updateTotals);
+
+itemsBody.addEventListener('click', (event) => {
+  if (event.target.classList.contains('delete-row-btn')) {
+    if (itemsBody.rows.length > 1) {
+      if (confirm('Are you sure you want to remove this item?')) {
+        event.target.closest('tr').remove();
+        updateRowNumbers();
+        updateTotals();
+        updateRowHeights();
+      }
+    } else {
+      alert('You must have at least one item.');
+    }
+  }
+});
+
+function updateRowNumbers() {
+  itemsBody.querySelectorAll('tr').forEach((row, index) => {
+    row.querySelector('.item-sequence').value = index + 1;
+  });
+}
+
 addItemButton.addEventListener('click', () => {
   const row = itemsBody.querySelector('tr').cloneNode(true);
   row.querySelectorAll('input').forEach((input) => { input.value = ''; });
@@ -180,7 +211,17 @@ addItemButton.addEventListener('click', () => {
   itemsBody.appendChild(row);
   populateDescriptionSelects();
   populateUnitSelects();
+  updateRowHeights();
 });
+
+// Initial call
+function initializeRows() {
+  while (itemsBody.rows.length < 15) {
+    addItemButton.click();
+  }
+  updateRowHeights();
+}
+initializeRows();
 
 document.querySelector('#print-report').addEventListener('click', () => window.print());
 

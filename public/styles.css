@@ -198,6 +198,32 @@ input[type='text'], input[type='password'] {
 .form-menu-button:hover, .form-menu-button:focus-visible { border-color: #3a9848; box-shadow: 0 8px 18px rgba(47, 115, 67, .12); transform: translateY(-2px); outline: 0; }
 .form-menu-button > span:nth-child(2) { font-size: 15px; font-weight: 800; }
 .form-menu-button small { grid-column: 2; color: #6c7e70; font-size: 11px; }
+
+.po-container { position: relative; }
+.po-popup {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  display: none;
+  width: 100%;
+  padding: 8px 0;
+  border: 1px solid #d4e3d6;
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(30, 54, 36, .15);
+}
+.po-container:hover .po-popup { display: block; }
+.po-popup a {
+  display: block;
+  padding: 8px 16px;
+  color: #1f3c26;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.po-popup a:hover { background: #f0f7f1; color: #2f7343; }
+
 .menu-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 8px; color: #fff; background: #328d41; font-size: 11px; font-weight: 800; }
 .menu-status { min-height: 18px; margin: 18px 0 0; color: #2f7343; font-size: 12px; text-align: center; }
 

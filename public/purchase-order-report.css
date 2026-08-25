@@ -36,13 +36,37 @@ input:focus, textarea:focus { border-bottom: 2px solid #2f7343; background: #f2f
 .detail-column span { flex: 1; }
 .instruction { margin: 0; border: 1px solid #666; border-top: 0; padding: 7px; text-align: center; }
 .delivery-grid label input { flex: 1; }
-.items-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.items-table th, .items-table td { border: 1px solid #555; }
+.items-table { width: 100%; border-collapse: collapse; table-layout: fixed; height: 100%; }
+.items-table th, .items-table td { border: 1px solid #555; vertical-align: top; }
 .items-table th { height: 29px; font-size: 11px; }
 .items-table th:nth-child(1) { width: 7%; } .items-table th:nth-child(2) { width: 9%; } .items-table th:nth-child(3) { width: 8%; } .items-table th:nth-child(4) { width: 54%; } .items-table th:nth-child(5), .items-table th:nth-child(6) { width: 11%; }
-.items-table tbody tr { height: 38px; }
-.items-table tbody tr:first-child { height: 235px; }
-.items-table td input, .items-table td textarea { width: 100%; height: 100%; border: 0; padding: 3px; }
+.items-table tbody tr { height: 40px; vertical-align: top; }
+.items-table td input, .items-table td textarea, .items-table td select { width: 100%; height: 100%; border: 0; padding: 3px; display: block; }
+
+.action-cell {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.delete-row-btn {
+  background: #fdf2f2;
+  color: #a02b2b;
+  border: 1px solid #fbd5d5;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 2px 8px;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1;
+  transition: all 0.2s;
+}
+
+.delete-row-btn:hover {
+  background: #a02b2b;
+  color: #fff;
+  border-color: #a02b2b;
+}
+
 .purpose-cell { height: 45px; vertical-align: top; }
 .purpose-cell strong { display: block; font-style: italic; }
 .purpose-cell textarea { width: 80%; height: 30px; vertical-align: top; }
